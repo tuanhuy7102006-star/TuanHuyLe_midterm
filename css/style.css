@@ -1,0 +1,224 @@
+/* =========================
+   1. CSS RESET (Full reset)
+   ========================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ 
+}
+
+/* =========================
+   2. Embedded heading font (custom) + linked font
+   - Heading font via @font-face (embedded)
+   - Body font via Google Fonts import (linked)
+ =========================== */
+@font-face {
+  font-family: "PlayfairCustom";
+  src: url("https://fonts.gstatic.com/s/playfairdisplay/v28/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYhCU.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* linked font (used elsewhere in project) */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap');
+
+/* =========================
+   3. BASE / TYPOGRAPHY
+   ========================= */
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: "Open Sans", Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;                      
+  background: linear-gradient(180deg, rgb(245,247,250) 0%, #ffffff 100%); 
+  padding-bottom: 4rem; 
+}
+
+/* Headings use embedded custom font */
+h1, h2 {
+  font-family: "PlayfairCustom", serif;
+  margin: 0.5rem 0;
+  color: rgb(3, 19, 19);          
+  text-align: center;
+}
+
+/* navigation links and list defaults */
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  color: rgb(10, 60, 120);
+  font-weight: 600;
+}
+
+nav a:hover,
+nav a:focus {
+  text-decoration: underline;
+}
+
+/* =========================
+   4. LAYOUT (header, main, footer)
+   - header fixed (position: fixed)
+   - main with top margin so content not hidden
+   ========================= */
+header {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(10, 90, 140, 0.9);
+  color: white;
+  padding: 0.75rem 1rem;
+  z-index: 10;
+}
+
+/* ensures main content sits below fixed header */
+main {
+  width: min(90ch, 1100px);
+  margin: 5.25rem auto 2rem; 
+  padding: 0 1rem;
+}
+
+/* footer styling */
+footer {
+  background: rgba(0,0,50,0.9);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  position: relative; 
+  margin-top: 2rem;
+}
+
+/* =========================
+   5. SECTIONS & FIGURES
+   - float images left or right so text wraps
+   - use figure + figcaption
+   - example of position: relative (figure) and position: absolute (figcaption)
+   ========================= */
+section {
+  background: rgba(255,255,255,0.7);
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+}
+
+/* General figure styling */
+figure {
+  max-width: 40%;
+  float: left;       
+  margin: 0 1rem 1rem 0;
+  position: relative; 
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+
+/* caption positioned absolute at bottom-left of figure */
+figcaption {
+  position: absolute; 
+  left: 0.5rem;
+  bottom: 0.5rem;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  border-radius: 4px;
+}
+
+
+section:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* article block  */
+article p {
+  margin: 0.5rem 0;
+}
+
+/* =========================
+   6. LISTS, LINKS, and TEXT STYLING
+   - demonstrate selectors: descendant, child, grouping, pseudo-class, attribute selector, nth-child
+   ========================= */
+
+/* grouping selector */
+h1, h2 {
+  letter-spacing: 0.02em;
+}
+
+/* descendant selector */
+section p {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* child selector */
+nav > ul li a {
+  border-bottom: 2px solid transparent;
+}
+
+/* pseudo-class */
+nav > ul li a:hover {
+  border-bottom-color: rgba(255,255,255,0.7);
+}
+
+/* attribute selector — target external links */
+a[href^="http"]::after {
+  content: " ↗";
+  font-size: 0.85rem;
+}
+
+/* nth-child selector example  */
+ol li:nth-child(odd) {
+  font-style: italic;
+}
+
+/* adjacent sibling selector example */
+h2 + p {
+  margin-top: 0.5rem;
+}
+
+/* universal selector used earlier; show another example */
+* + h2 {
+  margin-top: 1rem;
+}
+
+/* footer pseudo-element  */
+footer p::before {
+  content: "📌 ";
+}
+
+/* =========================
+   7. RESPONSIVENESS (small adjustments)
+   ========================= */
+@media (max-width: 700px) {
+  figure {
+    float: none;
+    max-width: 100%;
+    margin: 0 0 1rem 0;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
